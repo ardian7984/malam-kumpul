@@ -1,5 +1,5 @@
 /* Service worker Malam Kumpul: simpan seluruh aplikasi agar bisa dimainkan offline. */
-const CACHE_NAME = "malam-kumpul-v2";
+const CACHE_NAME = "malam-kumpul-v3";
 
 const SHELL_PATHS = [
   "./index.html",

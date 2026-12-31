@@ -86,14 +86,75 @@ body {
   min-height: 100dvh;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at 12% -6%, rgba(255, 200, 87, 0.17), transparent 34rem),
-    radial-gradient(circle at 96% 28%, rgba(124, 178, 255, 0.1), transparent 28rem),
-    var(--bg);
+    radial-gradient(circle at 10% -4%, rgba(255, 119, 108, 0.26), transparent 26rem),
+    radial-gradient(circle at 94% 6%, rgba(57, 217, 151, 0.2), transparent 26rem),
+    radial-gradient(circle at 78% 36%, rgba(255, 200, 87, 0.12), transparent 22rem),
+    radial-gradient(circle at 12% 82%, rgba(124, 178, 255, 0.16), transparent 28rem),
+    linear-gradient(180deg, #0a1638 0%, #080f24 46%, var(--bg) 100%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+html[data-theme="light"] body {
+  background:
+    radial-gradient(circle at 10% -4%, rgba(255, 145, 130, 0.3), transparent 24rem),
+    radial-gradient(circle at 94% 6%, rgba(57, 200, 170, 0.2), transparent 24rem),
+    radial-gradient(circle at 78% 36%, rgba(255, 200, 87, 0.18), transparent 22rem),
+    linear-gradient(180deg, #fff8e9 0%, #f7ecdd 55%, var(--bg) 100%);
+  background-attachment: fixed;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background-image:
+    radial-gradient(circle, rgba(255, 232, 170, 0.95) 0 1.4px, transparent 2px),
+    radial-gradient(circle, rgba(124, 178, 255, 0.85) 0 1.2px, transparent 1.9px),
+    radial-gradient(circle, rgba(255, 119, 108, 0.8) 0 1px, transparent 1.7px);
+  background-size: 157px 157px, 223px 223px, 281px 281px;
+  background-position: 12px 24px, 74px 130px, 40px 190px;
+  opacity: 0.62;
+  animation: star-twinkle 6s ease-in-out infinite alternate;
+}
+
+body::after {
+  background:
+    radial-gradient(circle at 7% 20%, transparent 0 37px, rgba(255, 200, 87, 0.16) 38px 40px, transparent 42px 76px, rgba(255, 200, 87, 0.08) 77px 78px, transparent 80px),
+    radial-gradient(circle at 95% 34%, transparent 0 29px, rgba(57, 217, 151, 0.15) 30px 32px, transparent 34px 60px, rgba(57, 217, 151, 0.07) 61px 62px, transparent 64px),
+    radial-gradient(circle at 82% 90%, transparent 0 22px, rgba(255, 119, 108, 0.12) 23px 25px, transparent 27px 48px, rgba(255, 119, 108, 0.06) 49px 50px, transparent 52px);
+  opacity: 0.9;
+}
+
+html[data-theme="light"] body::before {
+  background-image:
+    radial-gradient(circle, rgba(231, 155, 19, 0.65) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle, rgba(53, 111, 199, 0.55) 0 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(217, 76, 66, 0.5) 0 1px, transparent 1.7px);
+  opacity: 0.45;
+}
+
+html[data-theme="light"] body::after {
+  opacity: 0.55;
+}
+
+@keyframes star-twinkle {
+  from {
+    opacity: 0.38;
+  }
+  to {
+    opacity: 0.74;
+  }
 }
 
 button,
@@ -164,6 +225,7 @@ svg {
   min-height: 100dvh;
   margin: 0 auto;
   position: relative;
+  z-index: 1;
 }
 
 .view {
@@ -575,15 +637,41 @@ svg {
   border: 1px solid rgba(255, 200, 87, 0.26);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 88% 10%, rgba(255, 200, 87, 0.26), transparent 15rem),
-    linear-gradient(145deg, rgba(35, 49, 85, 0.85), var(--surface));
+    radial-gradient(circle at 88% 12%, rgba(255, 200, 87, 0.34), transparent 12rem),
+    radial-gradient(circle at 8% 96%, rgba(255, 119, 108, 0.25), transparent 14rem),
+    radial-gradient(circle at 72% 88%, rgba(57, 217, 151, 0.16), transparent 15rem),
+    linear-gradient(145deg, rgba(29, 48, 96, 0.92), rgba(17, 26, 49, 0.96));
   box-shadow: var(--shadow);
 }
 
 html[data-theme="light"] .hero {
   background:
-    radial-gradient(circle at 88% 10%, rgba(255, 177, 31, 0.2), transparent 15rem),
+    radial-gradient(circle at 88% 10%, rgba(255, 177, 31, 0.26), transparent 14rem),
+    radial-gradient(circle at 8% 92%, rgba(255, 119, 108, 0.16), transparent 14rem),
     linear-gradient(145deg, #fffdf8, #f7ecda);
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-conic-gradient(from 4deg at 84% 20%, rgba(255, 200, 87, 0.55) 0 1.1deg, transparent 1.1deg 16deg),
+    repeating-conic-gradient(from 22deg at 84% 20%, rgba(255, 119, 108, 0.34) 0 1deg, transparent 1deg 22deg),
+    radial-gradient(circle at 84% 20%, rgba(255, 236, 180, 0.85) 0 3px, transparent 5px);
+  -webkit-mask-image: radial-gradient(circle at 84% 20%, #000 0 4%, rgba(0, 0, 0, 0.85) 10%, transparent 42%);
+  mask-image: radial-gradient(circle at 84% 20%, #000 0 4%, rgba(0, 0, 0, 0.85) 10%, transparent 42%);
+  opacity: 0.85;
+}
+
+html[data-theme="light"] .hero::before {
+  opacity: 0.5;
 }
 
 .hero::after {

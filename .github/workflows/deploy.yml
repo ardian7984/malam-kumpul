@@ -50,13 +50,15 @@ jobs:
         uses: actions/deploy-pages@v4
 
   apk:
-    name: Bangun dan terbitkan APK debug
+    name: Bangun dan terbitkan APK rilis bertanda tangan
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - name: Ambil kode
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Siapkan Node.js 22
         uses: actions/setup-node@v4
@@ -68,6 +70,40 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+
+      - name: Siapkan kunci penandatanganan tetap
+        shell: bash
+        run: |
+          set -euo pipefail
+          KEYSTORE_PASSWORD="malamkumpul-release-2026"
+          mkdir -p signing
+          if [ ! -f signing/malam-kumpul-release.jks ]; then
+            keytool -genkeypair -v \
+              -keystore signing/malam-kumpul-release.jks \
+              -storetype PKCS12 \
+              -alias malamkumpul \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass "$KEYSTORE_PASSWORD" \
+              -keypass "$KEYSTORE_PASSWORD" \
+              -dname "CN=Malam Kumpul, OU=Keluarga, O=Malam Kumpul, L=Indonesia, C=ID"
+          fi
+          if [ ! -f signing/keystore.properties ]; then
+            cat > signing/keystore.properties <<EOF
+          storeFile=../signing/malam-kumpul-release.jks
+          storePassword=${KEYSTORE_PASSWORD}
+          keyAlias=malamkumpul
+          keyPassword=${KEYSTORE_PASSWORD}
+          EOF
+          fi
+          if [ -n "$(git status --porcelain signing)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add signing/malam-kumpul-release.jks signing/keystore.properties
+            git commit -m "Tambahkan kunci penandatanganan rilis APK"
+            git push origin HEAD:main
+          fi
 
       - name: Instal dependensi
         run: npm install --no-audit --no-fund
@@ -81,30 +117,49 @@ jobs:
       - name: Sinkronkan aset ke proyek Android
         run: npx cap sync android
 
-      - name: Bangun APK debug
+      - name: Atur ikon, splash, versi, dan tanda tangan
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+          VERSION_NAME: "1.0.0"
+        run: node scripts/configure-android.mjs
+
+      - name: Bangun APK rilis
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Verifikasi tanda tangan APK
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          APKSIGNER="$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          if [ -z "$APKSIGNER" ]; then
+            echo "apksigner tidak ditemukan" >&2
+            exit 1
+          fi
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
 
       - name: Unggah artefak APK
         uses: actions/upload-artifact@v4
         with:
-          name: malam-kumpul-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: malam-kumpul-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Terbitkan APK ke rilis GitHub
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk malam-kumpul-debug.apk
-          if gh release view v1.0.0 >/dev/null 2>&1; then
-            gh release upload v1.0.0 malam-kumpul-debug.apk --clobber
-          else
-            gh release create v1.0.0 malam-kumpul-debug.apk \
+          cp android/app/build/outputs/apk/release/app-release.apk malam-kumpul.apk
+          if ! gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release create v1.0.0 \
               --target "$GITHUB_SHA" \
-              --title "Malam Kumpul v1.0.0 — APK Debug" \
-              --notes "APK debug Malam Kumpul. PWA: https://ardian7984.github.io/malam-kumpul/" \
+              --title "Malam Kumpul v1.0.0 — APK Rilis" \
+              --notes "APK rilis bertanda tangan tetap. PWA: https://ardian7984.github.io/malam-kumpul/" \
               --latest
           fi
+          gh release upload v1.0.0 malam-kumpul.apk --clobber
+          gh release edit v1.0.0 \
+            --title "Malam Kumpul v1.0.0 — APK Rilis" \
+            --notes "APK rilis bertanda tangan tetap. Update berikutnya cukup dipasang di atas versi lama. PWA: https://ardian7984.github.io/malam-kumpul/"
+          gh release delete-asset v1.0.0 malam-kumpul-debug.apk --yes >/dev/null 2>&1 || true

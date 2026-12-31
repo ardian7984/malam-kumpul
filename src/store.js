@@ -106,7 +106,7 @@ export function applyPreferences() {
   root.dataset.theme = state.settings.theme;
   root.dataset.font = state.settings.font;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", state.settings.theme === "light" ? "#f7f1e5" : "#080d1c");
+  if (meta) meta.setAttribute("content", state.settings.theme === "light" ? "#f7f1e5" : "#0a1638");
 }
 
 /* ---------- Custom decks ---------- */

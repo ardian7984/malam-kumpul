@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id" data-theme="dark" data-font="normal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080d1c" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Malam Kumpul" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="description" content="Permainan keluarga lintas usia untuk menemani malam pergantian tahun. Tanpa iklan, tanpa internet." />
+    <title>Malam Kumpul — Permainan Keluarga Malam Tahun Baru</title>
+    <link rel="stylesheet" href="./styles.css" />
+      <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+  <body>
+    <div id="app" class="app-shell">
+      <main id="view" class="view" aria-live="polite"></main>
+      <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi utama"></nav>
+    </div>
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="assertive" aria-atomic="true"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

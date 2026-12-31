@@ -1,0 +1,80 @@
+// [level, kategori, jawaban, petunjuk]
+const rows = [
+  [1, "Benda", "Kulkas", "Benda di dapur yang membuat makanan tahan lama"],
+  [1, "Benda", "Payung", "Biasa dibawa saat langit gelap dan berangin"],
+  [1, "Tempat", "Dapur", "Ada kompor, wajan, dan bahan makanan"],
+  [1, "Tempat", "Pasar", "Tempat orang berjualan dan membeli kebutuhan"],
+  [1, "Tokoh", "Ibu", "Sosok yang biasanya ada di rumah"],
+  [1, "Tokoh", "Dokter", "Bekerja memeriksa dan mengobati orang sakit"],
+
+  [2, "Benda", "Kompor", "Ada tombol dan api untuk memasak"],
+  [2, "Benda", "Sepeda", "Punya dua roda dan dikayuh"],
+  [2, "Tempat", "Kamar Mandi", "Ada shower, keran, dan sabun"],
+  [2, "Tempat", "Warung", "Tempat kecil untuk membeli makanan atau camilan"],
+  [2, "Tokoh", "Guru", "Bekerja mengajar di kelas"],
+  [2, "Tokoh", "Tukang Pos", "Mengantar surat atau paket"],
+
+  [3, "Benda", "Televisi", "Ada layar dan tombol pengganti channel"],
+  [3, "Benda", "Kipas Angin", "Berputar untuk membuat udara terasa dingin"],
+  [3, "Tempat", "Sekolah", "Banyak ruang kelas dan murid"],
+  [3, "Tempat", "Perpustakaan", "Tempat meminjam dan membaca buku"],
+  [3, "Tokoh", "Pemain Sepak Bola", "Bekerja di lapangan dan mencetak gol"],
+  [3, "Tokoh", "Penyanyi", "Tampil di panggung dengan mikrofon"],
+
+  [4, "Benda", "Handphone", "Bisa dibawa ke mana-mana dan dipakai berkomunikasi"],
+  [4, "Benda", "Kamera", "Dipakai membidik lalu menekan tombol jepret"],
+  [4, "Tempat", "Stasiun Kereta", "Tempat menunggu dan naik kereta"],
+  [4, "Tempat", "Rumah Sakit", "Banyak tenaga medis dan ruang perawatan"],
+  [4, "Tokoh", "Polisi", "Menjaga ketertiban dan mengatur lalu lintas"],
+  [4, "Tokoh", "Pemadam Kebakaran", "Datang saat ada api yang membesar"],
+
+  [5, "Benda", "Rice Cooker", "Menanak nasi dan membuatnya tetap hangat"],
+  [5, "Benda", "Lampu Tidur", "Dinyalakan di kamar saat hendak beristirahat"],
+  [5, "Tempat", "Taman Kota", "Ada pepohonan, bangku, dan tempat bermain"],
+  [5, "Tempat", "Pasar Malam", "Ramai lampu, wahana, dan jajanan"],
+  [5, "Tokoh", "Dalang", "Menggerakkan wayang dan bercerita"],
+  [5, "Tokoh", "Pramugari", "Bekerja di kabin pesawat"],
+
+  [6, "Benda", "Oven", "Dipakai memanggang kue atau roti"],
+  [6, "Benda", "Dispenser", "Mengeluarkan air panas atau dingin"],
+  [6, "Tempat", "Jembatan", "Menghubungkan dua daratan yang terpisah"],
+  [6, "Tempat", "Terminal Bus", "Banyak bus datang dan pergi"],
+  [6, "Tokoh", "Pelukis", "Bekerja dengan kanvas dan warna"],
+  [6, "Tokoh", "Penulis", "Bekerja dengan kata-kata dan buku"],
+
+  [7, "Benda", "Mesin Cuci", "Memutar dan membersihkan pakaian"],
+  [7, "Benda", "Mesin Jahit", "Ada jarum yang naik turun dan benang"],
+  [7, "Tempat", "Bandara", "Tempat pesawat lepas landas dan mendarat"],
+  [7, "Tempat", "Laboratorium", "Ada alat penelitian dan bahan percobaan"],
+  [7, "Tokoh", "Ilmuwan", "Melakukan penelitian untuk menemukan pengetahuan baru"],
+  [7, "Tokoh", "Arsitek", "Merancang bangunan"],
+
+  [8, "Benda", "Teleskop", "Dipakai melihat benda yang sangat jauh di langit"],
+  [8, "Benda", "Baterai", "Menyimpan tenaga untuk alat elektronik"],
+  [8, "Tempat", "Gunung Berapi", "Punya kawah dan bisa mengeluarkan lava"],
+  [8, "Tempat", "Bawah Laut", "Gelap, dalam, dan penuh makhluk unik"],
+  [8, "Tokoh", "Astronaut", "Bekerja di luar Bumi"],
+  [8, "Tokoh", "Penemu", "Menciptakan sesuatu yang belum ada sebelumnya"],
+
+  [9, "Benda", "Komputer", "Punya layar, papan ketik, dan prosesor"],
+  [9, "Benda", "Robot", "Bisa diprogram untuk melakukan tugas"],
+  [9, "Tempat", "Istana Negara", "Tempat kedudukan kepala negara"],
+  [9, "Tempat", "Perpustakaan Nasional", "Menyimpan banyak koleksi buku dan naskah"],
+  [9, "Tokoh", "Wartawan", "Mencari berita lalu menuliskannya"],
+  [9, "Tokoh", "Hakim", "Memimpin persidangan dan memutuskan perkara"],
+
+  [10, "Benda", "Satelit", "Mengorbit Bumi dan membantu komunikasi"],
+  [10, "Benda", "Internet", "Jaringan yang menghubungkan banyak komputer"],
+  [10, "Tempat", "Candi Borobudur", "Bangunan bersejarah besar di Jawa Tengah"],
+  [10, "Tempat", "Ruang Angkasa", "Sangat luas, gelap, dan penuh bintang"],
+  [10, "Tokoh", "Presiden", "Memimpin sebuah negara"],
+  [10, "Tokoh", "Penerjemah", "Mengubah makna dari satu bahasa ke bahasa lain"],
+];
+
+export const TWENTY_QUESTIONS_ITEMS = rows.map(([level, category, answer, hint], index) => ({
+  id: `tq-${String(index + 1).padStart(3, "0")}`,
+  level,
+  category,
+  answer,
+  hint,
+}));

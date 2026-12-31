@@ -1,0 +1,20 @@
+{
+  "name": "malam-kumpul",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Malam Kumpul: permainan keluarga offline untuk malam pergantian tahun.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "prepare:www": "node scripts/prepare-www.mjs",
+    "android:sync": "npm run prepare:www && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/core": "8.7.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.2"
+  }
+}

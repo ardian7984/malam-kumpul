@@ -1,0 +1,11 @@
+{
+  "appId": "id.malamkumpul.app",
+  "appName": "Malam Kumpul",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

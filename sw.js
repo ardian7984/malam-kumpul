@@ -1,5 +1,5 @@
 /* Service worker Malam Kumpul: simpan seluruh aplikasi agar bisa dimainkan offline. */
-const CACHE_NAME = "malam-kumpul-v1";
+const CACHE_NAME = "malam-kumpul-v2";
 
 const SHELL_PATHS = [
   "./index.html",
@@ -112,8 +112,6 @@ self.addEventListener("fetch", (event) => {
     (async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(request, { ignoreSearch: true });
-      if (cached) return cached;
-
       try {
         const fresh = await fetch(request);
         if (fresh && fresh.ok) {
@@ -125,6 +123,7 @@ self.addEventListener("fetch", (event) => {
         }
         return fresh;
       } catch {
+        if (cached) return cached;
         return new Response("", { status: 504, statusText: "Offline" });
       }
     })(),

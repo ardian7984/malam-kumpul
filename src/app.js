@@ -1,5 +1,6 @@
 import { applyPreferences } from "./store.js";
-import { closeDialog, confirmDialog, icon, showToast } from "./ui.js";
+import { closeDialog, confirmDialog, showToast } from "./ui.js";
+import { icon } from "./utils.js";
 import { initNativeRuntime, isNativePlatform } from "./native.js";
 import { renderHome } from "./pages/home.js";
 import { renderCatalog } from "./pages/catalog.js";

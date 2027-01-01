@@ -47,6 +47,10 @@ const ICONS = {
   photo: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L6 20"/>',
   scale: '<path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7 4 14h6L7 7Z"/><path d="M17 7l-3 7h6l-3-7Z"/><path d="M8 21h8"/>',
   quote: '<path d="M9 11H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-4c0-2.5 1-4 3-5"/><path d="M19 11h-4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-4c0-2.5 1-4 3-5"/>',
+  music: '<path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>',
+  zoom: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/>',
+  alphabet: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="m5 9 2-4 2 4M5.7 7.7h2.6M14.5 17h5l-5 3h5"/>',
+  dance: '<path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/><path d="m3 5-2-2M4 9H1M21 5l2-2"/>',
 };
 
 export function icon(name, size = 24, className = "") {

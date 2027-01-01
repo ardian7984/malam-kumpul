@@ -14,6 +14,10 @@ import { mountSiapaPaling } from "./siapa-paling.js";
 import { mountTebakFotoJadul } from "./tebak-foto-jadul.js";
 import { mountBenarHoaks } from "./benar-hoaks.js";
 import { mountLengkapiKalimat } from "./lengkapi-kalimat.js";
+import { mountTebakIntroLagu } from "./tebak-intro-lagu.js";
+import { mountZoomFoto } from "./zoom-foto.js";
+import { mountAZKategori } from "./a-z-kategori.js";
+import { mountFreezeDance } from "./freeze-dance.js";
 
 const MOUNTS = {
   "heads-up": mountHeadsUp,
@@ -31,6 +35,10 @@ const MOUNTS = {
   "tebak-foto-jadul": mountTebakFotoJadul,
   "benar-hoaks": mountBenarHoaks,
   "lengkapi-kalimat": mountLengkapiKalimat,
+  "tebak-intro-lagu": mountTebakIntroLagu,
+  "zoom-foto": mountZoomFoto,
+  "a-z-kategori": mountAZKategori,
+  "freeze-dance": mountFreezeDance,
 };
 
 export function mountGame(gameId, view, ctx) {

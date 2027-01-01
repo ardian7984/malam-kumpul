@@ -1,5 +1,5 @@
 /* Service worker Malam Kumpul: simpan seluruh aplikasi agar bisa dimainkan offline. */
-const CACHE_NAME = "malam-kumpul-v3";
+const CACHE_NAME = "malam-kumpul-v4";
 
 const SHELL_PATHS = [
   "./index.html",
@@ -14,6 +14,7 @@ const SHELL_PATHS = [
   "./src/utils.js",
   "./src/catalog.js",
   "./src/audio/sfx.js",
+  "./src/audio/music.js",
   "./src/pages/home.js",
   "./src/pages/catalog.js",
   "./src/pages/decks.js",
@@ -22,6 +23,7 @@ const SHELL_PATHS = [
   "./src/games/shared.js",
   "./src/games/household-shared.js",
   "./src/games/reflection-shared.js",
+  "./src/games/sensory-shared.js",
   "./src/games/heads-up.js",
   "./src/games/tebak-kata.js",
   "./src/games/twenty-questions.js",
@@ -37,6 +39,10 @@ const SHELL_PATHS = [
   "./src/games/tebak-foto-jadul.js",
   "./src/games/benar-hoaks.js",
   "./src/games/lengkapi-kalimat.js",
+  "./src/games/tebak-intro-lagu.js",
+  "./src/games/zoom-foto.js",
+  "./src/games/a-z-kategori.js",
+  "./src/games/freeze-dance.js",
   "./src/content/heads-up.js",
   "./src/content/charades.js",
   "./src/content/twenty.js",
@@ -45,6 +51,7 @@ const SHELL_PATHS = [
   "./src/content/sounds.js",
   "./src/content/household.js",
   "./src/content/reflection.js",
+  "./src/content/sensory.js",
 ];
 
 const APP_SHELL = SHELL_PATHS.map((path) => new URL(path, self.location.href).href);
